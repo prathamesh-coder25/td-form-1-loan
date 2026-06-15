@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,14 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'td-form-1-loan';
+
+  @ViewChild('loanform') loanform!:NgForm
+
+  onSubmit(){
+    if(this.loanform.invalid){
+      this.loanform.control.markAllAsTouched()
+    }else{
+      this.loanform.reset()
+    }
+  }
 }
